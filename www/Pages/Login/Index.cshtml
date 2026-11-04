@@ -1,0 +1,63 @@
+@page
+@model www.Pages.Login.IndexModel
+
+@{
+    ViewData["Title"] = "Principal";
+    ViewData["NombreProyecto"] = "-";
+    ViewData["TituloCabecera"] = "Identificación-Validación";
+    ViewData["MostrarMenuUsuario"] = false;
+}
+
+<link rel="stylesheet"
+      href="~/css/login.css"
+      asp-append-version="true" />
+
+<div class="pagina-login">
+
+    <div class="login">
+
+        <h1>Identifícate</h1>
+
+        @if (TempData["MensajeExito"] is string mensajeExito)
+        {
+            <div style="background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 6px; padding: 0.6rem 0.75rem; margin-bottom: 0.8rem; font-size: 0.8rem; color: #2e7d32; text-align: center;">
+                @mensajeExito
+            </div>
+        }
+
+        <form method="post">
+
+            <div class="campo">
+
+                <label asp-for="NombreUsuario">
+                    Correo electrónico
+                </label>
+
+                <input asp-for="NombreUsuario"
+                       id="txtUsuario"
+                       type="email"
+                       autocomplete="email" />
+
+                <span asp-validation-for="NombreUsuario"
+                      class="error">
+                </span>
+
+            </div>
+
+            <button id="btnSiguiente"
+                    type="submit"
+                    class="boton-principal">
+
+                Siguiente
+
+            </button>
+
+        </form>
+
+        <p class="pie">
+            Test Project Management Platform
+        </p>
+
+    </div>
+
+</div>

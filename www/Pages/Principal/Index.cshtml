@@ -1,0 +1,15 @@
+﻿@page 
+@model www.Pages.Principal.IndexModel 
+@{ 
+    ViewData["Title"] = "Principal";
+    ViewData["NombreProyecto"] = "-";
+    ViewData["TituloCabecera"] = "Página principal";
+    ViewData["MostrarMenuUsuario"] = true;
+    ViewData["NombreUsuario"] = Model.NombreUsuario;
+}
+<h1 class="h3">Zona de trabajo </h1>
+<div style="display: flex; justify-content: center; align-items: center; height: 60vh;">
+    <div style="background: #f8f9fa; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 48px 64px; text-align: center;">
+        <h2 style="font-weight: 700; color: #2c3e50; margin-bottom: 0;">Test Project Management Platform</h2>
+    </div>
+</div>

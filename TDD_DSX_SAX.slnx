@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Api/Api.csproj" Id="ce9dc861-bcb0-4376-be1a-26a52013ad71" />
+  <Project Path="ApiTest/ApiTest.csproj" Id="d786e196-ed4a-4b8a-8221-37ca61776fc5" />
+  <Project Path="Backend/Backend.csproj" Id="e453dddb-f08c-431f-8be1-2f4484dad4bc" />
+  <Project Path="BackendTest/BackendTest.csproj" Id="fcc222a3-da99-478b-b0d5-5610d5315947" />
+  <Project Path="Nucleo/Nucleo.csproj" />
+  <Project Path="NucleoTest/NucleoTest.csproj" Id="2fcc9516-708b-42a6-b4a5-dc85282b5bae" />
+  <Project Path="www/www.csproj" Id="3afaaf47-5de2-4ab4-bfa7-33d65da8373b" />
+  <Project Path="wwwTest/wwwTest.csproj" Id="1c0a688d-ea61-49fa-8dc5-4988fabd1165" />
+</Solution>
