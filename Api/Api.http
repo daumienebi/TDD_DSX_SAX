@@ -1,4 +1,4 @@
-@Api_HostAddress = http://localhost:5276
+@Api_HostAddress = https://localhost:7064
 
 ### 1. Obtener todos los usuarios
 GET {{Api_HostAddress}}/api/usuarios
