@@ -1,6 +1,62 @@
 @Api_HostAddress = http://localhost:5276
 
-GET {{Api_HostAddress}}/weatherforecast/
+### 1. Obtener todos los usuarios
+GET {{Api_HostAddress}}/api/usuarios
 Accept: application/json
 
-###
+### 2. Filtrar usuarios por nombre
+GET {{Api_HostAddress}}/api/usuarios?nombre=Juan
+Accept: application/json
+
+### 3. Obtener usuario por id (existente)
+GET {{Api_HostAddress}}/api/usuarios/1
+Accept: application/json
+
+### 4. Obtener usuario inexistente (404)
+GET {{Api_HostAddress}}/api/usuarios/999
+Accept: application/json
+
+### 5. Crear usuario nuevo (201)
+POST {{Api_HostAddress}}/api/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Pedro",
+  "apellidos": "Renedo",
+  "email": "pedro@ubu.es",
+  "password": "P@ssw0rd1",
+  "idRol": 2,
+  "activo": true
+}
+
+### 6. Validar credenciales (200)
+POST {{Api_HostAddress}}/api/usuarios/validar
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+
+### 7. Modificar usuario 2 (200)
+PUT {{Api_HostAddress}}/api/usuarios/2
+Content-Type: application/json
+
+{
+  "nombre": "Juan Editado",
+  "apellidos": "Pérez",
+  "email": "a@a.com",
+  "activo": true
+}
+
+### 8. Cambiar contraseña del usuario 2 (204)
+PATCH {{Api_HostAddress}}/api/usuarios/2/password
+Content-Type: application/json
+
+{
+  "passwordActual": "password1",
+  "passwordNueva": "NuevaP@ss1"
+}
+
+### 9. Eliminar usuario 3 (204)
+DELETE {{Api_HostAddress}}/api/usuarios/3

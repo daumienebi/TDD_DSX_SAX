@@ -1,4 +1,4 @@
-﻿using Backend;
+using Backend;
 using Nucleo.Modelos;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -144,7 +144,7 @@ namespace Backend
             if (usuario == null) throw new ArgumentNullException();
 
             // comprobar si el email ya existe en otro usuario
-            if (Usuarios.Values.Any(u => u.Email == usuario.Email))
+            if (Usuarios.Values.Any(u => u.Email == usuario.Email && u.Id != usuario.Id))
             {
                 throw new ArgumentException("El email ya está en uso.");
             }
