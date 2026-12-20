@@ -60,3 +60,36 @@ Content-Type: application/json
 
 ### 9. Eliminar usuario 3 (204)
 DELETE {{Api_HostAddress}}/api/usuarios/3
+
+### 10. Obtener todos los proyectos (200)
+GET {{Api_HostAddress}}/api/proyectos
+Accept: application/json
+
+### 11. Obtener usuarios de un proyecto (200)
+GET {{Api_HostAddress}}/api/proyectos/1/usuarios
+Accept: application/json
+
+### 12. Asignar usuario 3 al proyecto 1 (201)
+POST {{Api_HostAddress}}/api/proyectos/1/usuarios
+Content-Type: application/json
+
+{
+  "idUsuario": 3,
+  "idRol": 2
+}
+
+### 13. Modificar rol del usuario 2 en proyecto 1 (200)
+PUT {{Api_HostAddress}}/api/proyectos/1/usuarios/2/rol
+Content-Type: application/json
+
+{
+  "idRol": 1
+}
+
+### 14. Comprobar acceso del usuario 1 al proyecto 2 (200)
+GET {{Api_HostAddress}}/api/proyectos/2/usuarios/1/acceso
+Accept: application/json
+
+### 15. Eliminar asignación del usuario 2 en proyecto 1 (204)
+DELETE {{Api_HostAddress}}/api/proyectos/1/usuarios/2
+

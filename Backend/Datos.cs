@@ -10,11 +10,13 @@ namespace Backend
         private readonly Dictionary<int, Usuario> usuarios = new();
         private readonly Dictionary<int, Rol> roles = new();
         private readonly Dictionary<int, Proyecto> proyectos = new();
+        private readonly Dictionary<int, Dictionary<int, int>> asignacionesProyecto = new();
         private readonly List<EntradaLog> logs = new();
 
         public Dictionary<int, Usuario> Usuarios => usuarios;
         public Dictionary<int, Rol> Roles => roles;
         public Dictionary<int, Proyecto> Proyectos => proyectos;
+        public Dictionary<int, Dictionary<int, int>> AsignacionesProyecto => asignacionesProyecto;
         public List<EntradaLog> Logs => logs;
         int siguienteUsuario = 1;
         int siguienteRol = 1;
@@ -268,15 +270,43 @@ namespace Backend
             AgregarLog(new EntradaLog(null, DateTime.Now, TipoEntradaLog.INFO, descripcionLog));
         }
 
+        public void crearAsignacionesDePrueba()
+        {
+            // Proyecto 1: Admin (id 1) con rol Administrador (1), Juan (id 2) con rol Usuario (2)
+            asignacionesProyecto[1] = new Dictionary<int, int>
+            {
+                { 1, 1 },
+                { 2, 2 }
+            };
+
+            // Proyecto 2: Admin (id 1) con rol Administrador (1)
+            asignacionesProyecto[2] = new Dictionary<int, int>
+            {
+                { 1, 1 }
+            };
+        }
+
         /*
          * Reinicia los datos de la aplicacion, eliminando todos los usuarios, roles y proyectos existentes
          * y creando los de prueba nuevamente
          */
         public void Reiniciar()
         {
+            usuarios.Clear();
+            roles.Clear();
+            proyectos.Clear();
+            asignacionesProyecto.Clear();
+            logs.Clear();
+
+            siguienteUsuario = 1;
+            siguienteRol = 1;
+            siguienteProyecto = 1;
+            siguienteEntradaLog = 1;
+
             crearRolesDePrueba();
             crearProyectosDePrueba();
             crearUsuariosDePrueba();
+            crearAsignacionesDePrueba();
         }
     }
 }

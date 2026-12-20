@@ -1,4 +1,4 @@
-﻿using Nucleo.Modelos;
+using Nucleo.Modelos;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,6 +10,7 @@ namespace Backend
         public Dictionary<int, Usuario> Usuarios { get; }
         public Dictionary<int, Rol> Roles { get; }
         public Dictionary<int, Proyecto> Proyectos { get; }
+        public Dictionary<int, Dictionary<int, int>> AsignacionesProyecto { get; }
         public List<EntradaLog> Logs { get; }
 
         # region Usuarios
